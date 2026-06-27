@@ -29,7 +29,7 @@ The following parameters are configurable for the API Client:
 | Parameter              | Type                                                                  | Description                                                                                                                                            |
 | ---------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | apiKey                 | `string`                                                              | Merchant API key for automatic MD5 request signing on Payments API calls.                                                                              |
-| environment            | [`Environment`](README.md#environments)                               | The API environment. <br> **Default: `Environment.PRODUCTION`**                                                                                        |
+| environment            | [`Environment`](README.md#environments)                               | The API environment. <br> **Default: `Environment.SANDBOX`**                                                                                           |
 | timeout                | `int`                                                                 | Timeout for API calls in seconds.<br>_Default_: `30`                                                                                                   |
 | enableRetries          | `bool`                                                                | Whether to enable retries and backoff feature.<br>_Default_: `false`                                                                                   |
 | numberOfRetries        | `int`                                                                 | The number of retries to make.<br>_Default_: `0`                                                                                                       |
@@ -41,7 +41,7 @@ The following parameters are configurable for the API Client:
 | httpMethodsToRetry     | `array`                                                               | Http methods to retry against.<br>_Default_: `'GET', 'PUT', 'GET', 'PUT'`                                                                              |
 | loggingConfiguration   | [`LoggingConfigurationBuilder`](doc/logging-configuration-builder.md) | Represents the logging configurations for API calls                                                                                                    |
 | proxyConfiguration     | [`ProxyConfigurationBuilder`](doc/proxy-configuration-builder.md)     | Represents the proxy configurations for API calls                                                                                                      |
-| verifyPeer             | `bool`                                                                | Whether to verify SSL certificates.<br>_Default_: `true`                                                                                                |
+| verifyPeer             | `bool`                                                                | Whether to verify SSL certificates.<br>_Default_: `true`                                                                                               |
 | verifyHost             | `bool`                                                                | Whether to verify SSL host names.<br>_Default_: `true`                                                                                                 |
 
 The API client can be initialized as follows:
@@ -56,7 +56,7 @@ use JPayApiLib\JPayApiClientBuilder;
 
 $client = JPayApiClientBuilder::init()
     ->apiKey('your-merchant-api-key')
-    ->environment(Environment::PRODUCTION)
+    ->environment(Environment::SANDBOX)
     ->loggingConfiguration(
         LoggingConfigurationBuilder::init()
             ->level(LogLevel::INFO)
@@ -72,10 +72,10 @@ The SDK can be configured to use a different environment for making API calls. A
 
 ### Fields
 
-| Name         | Description           |
-| ------------ | --------------------- |
-| PRODUCTION   | Sandbox (**Default**) |
-| ENVIRONMENT2 | Production            |
+| Name       | Description           |
+| ---------- | --------------------- |
+| SANDBOX    | Sandbox (**Default**) |
+| PRODUCTION | Production            |
 
 ## Request Models & Builders
 
@@ -85,8 +85,8 @@ Each API endpoint supports typed request models with fluent builders aligned to 
 use JPayApiLib\Models\Requests\Builders\CreatePayoutRequestBuilder;
 
 $request = CreatePayoutRequestBuilder::init()
-    ->orderType('1')
-    ->memberid('10010')
+    ->orderType('BANK')
+    ->memberid('10153')
     ->outTradeNo('PO20260101001')
     ->amount('100.00')
     ->currency('USD')
